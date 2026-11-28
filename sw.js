@@ -1,5 +1,5 @@
 // Drox móvil — funciona sin internet una vez abierto por HTTPS
-const C = "drox-movil-57042d79a232";
+const C = "drox-movil-78f6fdc4b660";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 // cache: "reload" pide los archivos al servidor y no a la memoria del navegador (GitHub Pages la guarda 10 minutos)
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
