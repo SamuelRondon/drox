@@ -58,6 +58,10 @@ h2{font:500 21px/1.2 var(--ed);margin:22px 0 10px}
 .resume .t{font-weight:600}.resume .a{font-size:12.5px;color:var(--muted)}
 .resume .go{margin-left:auto;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:8px 16px;font-weight:600}
 
+.backup{margin-top:34px;padding-top:6px;border-top:1px solid var(--border)}
+.backup p{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.backup small{display:block;margin-top:16px;font-size:11.5px;color:var(--muted)}
+
 /* ===== Lector ===== */
 #reader{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--rbg);color:var(--rfg);--rbg:#FBF8F1;--rfg:#292B25;--rmuted:#6a6c62;--rline:#D8D9CF;--rchrome:#EFEBE3}
 #reader[data-theme=sepia]{--rbg:#F3EAD7;--rfg:#3B2F20;--rmuted:#7a6a53;--rline:#D9CBB0;--rchrome:#EADFC7}
@@ -111,6 +115,13 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border)
   <div class="brand"><img alt="" src="data:image/png;base64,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"><div><h1>Drox</h1><p>El lugar donde quieres leer</p></div></div>
   <input id="q" class="search" type="search" placeholder="Buscar por título o autor" aria-label="Buscar en la biblioteca">
   <div id="libBody"></div>
+  <div class="backup">
+    <h2>Copia de seguridad</h2>
+    <p>Guarda en un archivo tu progreso, los libros terminados y tus ajustes. Los libros no van dentro: conserva tus EPUB.</p>
+    <div class="seg"><button id="bExport">Guardar copia</button><button id="bImportCopy">Restaurar copia</button></div>
+    <input id="copyFile" type="file" accept=".json,application/json" hidden>
+    <small>Drox móvil · versión 1.1</small>
+  </div>
   <input id="file" type="file" accept=".epub,application/epub+zip" multiple hidden>
   <button class="fab" id="add" aria-label="Importar EPUB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Importar EPUB</button>
 </section>
@@ -267,6 +278,8 @@ async function importFiles(files) {
       const zip = await JSZip.loadAsync(buf);
       const meta = await parseEpub(zip);
       const book = { id: uid(), hash, ...meta, added: Date.now(), lastRead: 0, pos: { si: 0, frac: 0 }, progress: 0, finished: false, fileName: f.name };
+      const pending = await getPending();
+      if (pending[hash]) { applyEntry(book, pending[hash]); delete pending[hash]; await setPending(pending); }
       await DB.put('files', { id: book.id, buf });
       await DB.put('books', book);
       ok.push(book.title);
@@ -433,6 +446,7 @@ function relayout() {   // cambia letra / tema / tamaño de ventana: se conserva
   const frac = R.page / R.pages;
   R.doc.getElementById('dx').textContent = readerCss();
   measure(); goPage(Math.round(frac * R.pages));
+  repageSpeech();
 }
 async function next() {
   if (!R.ready) return;
@@ -521,9 +535,10 @@ function closeReader(skipBack) {
 window.addEventListener('popstate', () => { if (!$('#reader').hidden) closeReader(true); else if (!$('#sheet').hidden) closeSheet(); });
 
 /* ----- toques y teclado ----- */
+async function turn(fn) { await fn(); resyncSpeak(); }
 function onKey(e) {
-  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
-  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); turn(next); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(prev); }
   else if (e.key === 'Escape') { if (!$('#sheet').hidden) closeSheet(); }
 }
 document.addEventListener('keydown', (e) => { if (!$('#reader').hidden) onKey(e); });
@@ -532,17 +547,17 @@ touch.addEventListener('pointerdown', (e) => { p0 = { x: e.clientX, y: e.clientY
 touch.addEventListener('pointerup', (e) => {
   if (!p0 || !R.ready) return;
   const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? next() : prev(); return; }
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { turn(dx < 0 ? next : prev); return; }
   if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
   const r = ifr.getBoundingClientRect();
   const el = R.doc.elementFromPoint(e.clientX - r.left, e.clientY - r.top);
   const a = el && el.closest && el.closest('a[href]');
   if (a) { followLink(a.getAttribute('href')); return; }
   const f = (e.clientX - r.left) / r.width;
-  if (f < 0.28) prev(); else if (f > 0.72) next(); else toggleChrome();
+  if (f < 0.28) turn(prev); else if (f > 0.72) turn(next); else toggleChrome();
 });
 function toggleChrome() { R.chromeless = !R.chromeless; $('#reader').classList.toggle('chromeless', R.chromeless); setTimeout(() => { measure(); relayoutQuiet(); }, 220); }
-function relayoutQuiet() { if (R.doc) { const f = R.page / R.pages; measure(); goPage(Math.round(f * R.pages)); } }
+function relayoutQuiet() { if (R.doc) { const f = R.page / R.pages; measure(); goPage(Math.round(f * R.pages)); repageSpeech(); } }
 async function followLink(href) {
   if (!href) return;
   if (/^[a-z][a-z0-9+.-]*:/i.test(href)) { toast('Enlace externo: se ignora por seguridad'); return; }
@@ -560,7 +575,7 @@ $('#bToc').onclick = () => {
   const list = h('div', { class: 'toc' });
   if (!R.toc.length) list.append(h('p', { style: 'color:var(--muted)' }, 'Este libro no trae índice.'));
   const cur = R.toc.filter((e) => e.si <= R.si).pop();
-  for (const e of R.toc) list.append(h('a', { href: '#', class: `d${e.depth}${e === cur ? ' cur' : ''}`, onclick: async (ev) => { ev.preventDefault(); closeSheet(); await loadChapter(e.si, e.anchor ? { anchor: e.anchor } : 'start'); } }, e.title));
+  for (const e of R.toc) list.append(h('a', { href: '#', class: `d${e.depth}${e === cur ? ' cur' : ''}`, onclick: async (ev) => { ev.preventDefault(); closeSheet(); await loadChapter(e.si, e.anchor ? { anchor: e.anchor } : 'start'); resyncSpeak(); } }, e.title));
   openSheet(h('div', {}, h('h3', {}, 'Índice'), list));
   const c = $('#sheet .cur'); if (c) c.scrollIntoView({ block: 'center' });
 };
@@ -578,12 +593,12 @@ $('#bAa').onclick = () => {
   const lang = (R.book.lang || 'es').split('-')[0];
   const voices = voicesFor(lang);
   const sel = h('select', { 'aria-label': 'Voz' }, h('option', { value: '' }, 'Automática (la mejor del teléfono)'), voices.map((v) => h('option', { value: v.voiceURI }, `${v.name} (${v.lang})`)));
-  sel.value = prefs.voices[lang] || ''; sel.onchange = () => { prefs.voices[lang] = sel.value; savePrefs(); };
+  sel.value = prefs.voices[lang] || ''; sel.onchange = () => { prefs.voices[lang] = sel.value; savePrefs(); testVoice(lang); };
   const size = h('input', { type: 'range', min: 80, max: 240, step: 5, value: prefs.size, 'aria-label': 'Tamaño de letra' });
   const sizeLbl = h('b', {}, prefs.size + ' %');
   size.oninput = () => { prefs.size = +size.value; sizeLbl.textContent = prefs.size + ' %'; relayout(); }; size.onchange = savePrefs;
   const rate = h('input', { type: 'range', min: 0.6, max: 1.8, step: 0.1, value: prefs.rate, 'aria-label': 'Velocidad de la voz' });
-  const rateLbl = h('b', {}, prefs.rate.toFixed(1) + '×'); rate.oninput = () => { prefs.rate = +rate.value; rateLbl.textContent = prefs.rate.toFixed(1) + '×'; }; rate.onchange = savePrefs;
+  const rateLbl = h('b', {}, prefs.rate.toFixed(1) + '×'); rate.oninput = () => { prefs.rate = +rate.value; rateLbl.textContent = prefs.rate.toFixed(1) + '×'; }; rate.onchange = () => { savePrefs(); resyncSpeak(); };
   const themeBtns = Object.entries({ paper: 'Papel', white: 'Blanco', sepia: 'Sepia', night: 'Noche' }).map(([k, l]) => [k, l, `background:${THEMES[k][0]};color:${THEMES[k][1]}`]);
   openSheet(h('div', {}, h('h3', {}, 'Ajustes de lectura'),
     h('div', { class: 'row', style: 'display:block' }, h('div', {}, 'Tema de la página'), h('div', { style: 'margin-top:8px' }, seg(themeBtns, prefs.theme, (v) => { prefs.theme = v; $('#reader').dataset.theme = v; savePrefs(); relayout(); }, 'themebtn'))),
@@ -592,7 +607,8 @@ $('#bAa').onclick = () => {
     h('div', { class: 'row' }, h('div', {}, 'Texto justificado', h('small', {}, 'Bordes rectos a ambos lados')), seg([[true, 'Sí'], [false, 'No']], prefs.justify, (v) => { prefs.justify = v; savePrefs(); relayout(); })),
     h('div', { class: 'row' }, h('div', {}, 'Barra de progreso del libro', h('small', {}, 'Si no quieres saber cuánto falta, ocúltala')), seg([[true, 'Mostrar'], [false, 'Ocultar']], prefs.showBar, (v) => { prefs.showBar = v; savePrefs(); updateInfo(); })),
     h('div', { class: 'row', style: 'display:block' }, h('div', { style: 'display:flex;justify-content:space-between' }, 'Velocidad de la voz', rateLbl), rate),
-    h('div', { class: 'row', style: 'display:block' }, h('div', { style: 'margin-bottom:8px' }, 'Voz para este libro', h('small', {}, voices.length ? 'Las voces vienen de tu teléfono (Google / Xiaomi)' : 'Este teléfono no tiene voces para este idioma: instálalas en Ajustes → Idioma → Texto a voz')), sel)));
+    h('div', { class: 'row', style: 'display:block' }, h('div', { style: 'margin-bottom:8px' }, 'Voz para este libro', h('small', {}, voices.length ? 'Las voces vienen de tu teléfono (Google / Xiaomi)' : 'Este teléfono no tiene voces para este idioma: instálalas en Ajustes → Idioma → Texto a voz')), sel,
+      h('div', { class: 'seg', style: 'margin-top:10px' }, h('button', { onclick: () => testVoice(lang) }, '▶ Probar esta voz')))));
 };
 
 /* =====================  voz (texto a voz del teléfono)  ===================== */
@@ -609,65 +625,211 @@ function pickVoice(lang) {
   const list = voicesFor(lang); const chosen = prefs.voices[lang];
   return (chosen && list.find((v) => v.voiceURI === chosen)) || list[0] || null;
 }
-function pageBlocks() {
+const CHUNK = 320, AHEAD = 3;    // letras por trozo y trozos preparados por adelantado
+function chunks(t) {              // une frases en trozos largos: el teléfono hace las pausas de los puntos sin cortes extra
+  const parts = t.match(/[\s\S]+?(?:[.!?…]+["»”’)\]]*(?:\s+|$)|$)/g) || [t];   // solo corta si tras el punto hay espacio
+  const out = []; let cur = '';
+  for (let part of parts) {
+    if (cur && (cur + part).length > CHUNK) { out.push(cur); cur = ''; }
+    while (part.length > CHUNK) {                     // frase larguísima: se parte en una coma o un espacio
+      let k = Math.max(part.lastIndexOf(', ', CHUNK), part.lastIndexOf('; ', CHUNK));
+      if (k < CHUNK / 3) k = part.lastIndexOf(' ', CHUNK);
+      if (k < 1) k = CHUNK;
+      out.push(part.slice(0, k + 1)); part = part.slice(k + 1);
+    }
+    cur += part;
+  }
+  out.push(cur);
+  return out.map((x) => x.trim()).filter((x) => /[\p{L}\p{N}]/u.test(x));
+}
+function pageOf(e) { const r = e.getClientRects()[0]; return r ? Math.floor((r.left + R.win.scrollX + 2) / pitch()) : -1; }
+// si cambia el tamaño de las pantallas (barras ocultas, letra, giro) la voz sigue sin cortarse: solo se recalcula en qué pantalla está cada trozo
+function repageSpeech() {
+  if (!S || !R.doc) return;
+  for (const it of S.items) { const p = pageOf(it.e); if (p >= 0) it.page = p; }
+  const cur = S.items[S.cur]; if (cur && !S.paused && cur.page !== R.page) goPage(cur.page);
+}
+function speechItems(fromPage) {  // todo lo que queda del capítulo desde esa pantalla
   const vw = pitch(), out = [];
   for (const e of R.doc.body.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,div')) {
     if (e.querySelector('p,h1,h2,h3,h4,h5,h6,li,blockquote,div')) continue;
     const t = e.textContent.replace(/\s+/g, ' ').trim(); if (!t) continue;
     const r = e.getClientRects()[0]; if (!r) continue;
-    if (r.left >= -2 && r.left < vw - 2) out.push({ e, t });
+    const page = Math.floor((r.left + R.win.scrollX + 2) / vw);
+    if (page >= fromPage) for (const text of chunks(t)) out.push({ e, text, page });
   }
   return out;
 }
-function sentences(t) { return t.match(/[^.!?…]+[.!?…]*["»”)]*\s*/g) || [t]; }
 function clearHl() { if (R.doc) R.doc.querySelectorAll('.drox-hl').forEach((x) => x.classList.remove('drox-hl')); }
-function speakUtter(text, voice, lang) {
-  return new Promise((res) => {
-    const u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : lang; if (voice) u.voice = voice; u.rate = prefs.rate;
-    u.onend = u.onerror = () => res();
+
+let S = null;                     // sesión de lectura en curso
+const keep = new Set();           // algunos navegadores pierden los avisos si la frase no se conserva
+function makeUtter(text) {
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = S.voice ? S.voice.lang : S.lang; if (S.voice) u.voice = S.voice; u.rate = prefs.rate;
+  return u;
+}
+function fillQueue() {
+  const run = speakRun;
+  while (S && run === speakRun && S.sent < S.items.length && S.sent - S.done < AHEAD) {
+    const k = S.sent++, item = S.items[k], u = makeUtter(item.text);
+    keep.add(u);
+    u.onstart = () => {
+      if (run !== speakRun || !S) return;
+      S.cur = k; clearHl();
+      if (item.page !== R.page) goPage(item.page);
+      item.e.classList.add('drox-hl');
+    };
+    const finished = (ev) => {
+      keep.delete(u);
+      if (run !== speakRun || !S) return;
+      if (ev && ev.error && ev.error !== 'canceled' && ev.error !== 'interrupted') {
+        if (++S.errors > 4) { stopSpeak(); toast('La voz del teléfono falló. Prueba otra voz en Ajustes.'); return; }
+      }
+      S.done++; S.cur = Math.max(S.cur, S.done);
+      if (S.done >= S.items.length) nextChapterSpeak(run); else fillQueue();
+    };
+    u.onend = finished; u.onerror = finished;
     synth.speak(u);
-  });
+  }
+}
+async function nextChapterSpeak(run) {
+  clearHl();
+  while (run === speakRun && S) {
+    if (R.si >= R.book.spine.length - 1) { stopSpeak(); toast('Llegaste al final del libro'); return; }
+    await loadChapter(R.si + 1, 'start');
+    if (run !== speakRun || !S) return;
+    const items = speechItems(0);
+    if (items.length) { Object.assign(S, { items, sent: 0, done: 0, cur: 0 }); fillQueue(); return; }
+  }
+}
+function playFrom(items, index) { // (re)arranca la cola desde un trozo concreto
+  speakRun++; synth.cancel(); keep.clear();
+  Object.assign(S, { items, sent: index, done: index, cur: index, errors: 0, paused: false });
+  const b = $('#bPause'); if (b) b.textContent = 'Pausar';
+  const run = speakRun;
+  setTimeout(() => { if (run !== speakRun || !S) return; if (index >= items.length) nextChapterSpeak(run); else fillQueue(); }, 90);
 }
 async function startSpeak() {
   if (!synth) { toast('Este navegador no tiene lectura en voz alta'); return; }
   if (!R.ready) return;
   const lang = (R.book.lang || 'es').split('-')[0];
-  if (!synth.getVoices().length) await sleep(400);
-  const voice = pickVoice(lang);
-  if (!voice) toast('Sin voz para este idioma: se usará la predeterminada del teléfono');
   speaking = true; const run = ++speakRun;
   $('#bVoice').setAttribute('aria-pressed', 'true'); showSpeakBar();
-  while (speaking && run === speakRun) {
-    for (const b of pageBlocks()) {
-      if (!speaking || run !== speakRun) break;
-      clearHl(); b.e.classList.add('drox-hl');
-      for (const s of sentences(b.t)) { if (!speaking || run !== speakRun) break; if (s.trim()) await speakUtter(s.trim(), voice, lang); }
-    }
-    if (!speaking || run !== speakRun) break;
-    clearHl();
-    if (R.page < R.pages - 1) goPage(R.page + 1);
-    else if (R.si < R.book.spine.length - 1) await loadChapter(R.si + 1, 'start');
-    else break;
-    await sleep(60);
-  }
-  if (run === speakRun) stopSpeak();
+  if (!synth.getVoices().length) await sleep(400);
+  if (run !== speakRun) return;
+  const voice = pickVoice(lang);
+  if (!voice) toast('Sin voz para este idioma: se usará la predeterminada del teléfono');
+  S = { lang, voice, items: [], sent: 0, done: 0, cur: 0, errors: 0, paused: false };
+  playFrom(speechItems(R.page), 0);
+}
+// Si la persona pasa de página (o cambia la letra) mientras escucha, la voz sigue desde lo que ve.
+function resyncSpeak() {
+  if (!speaking || !S || !R.ready) return;
+  S.voice = pickVoice(S.lang);
+  if (S.paused) { S.items = speechItems(R.page); S.cur = 0; speakRun++; synth.cancel(); clearHl(); return; }
+  playFrom(speechItems(R.page), 0);
+}
+function togglePause() {          // «pausar» del teléfono no es fiable en Android: se detiene y se recuerda el trozo
+  if (!S) return;
+  if (S.paused) { playFrom(S.items, S.cur); return; }
+  S.paused = true; speakRun++; synth.cancel(); keep.clear();
+  const b = $('#bPause'); if (b) b.textContent = 'Seguir';
 }
 function stopSpeak() {
-  speaking = false; speakRun++; if (synth) synth.cancel(); clearHl();
+  speaking = false; speakRun++; S = null; keep.clear(); if (synth) synth.cancel(); clearHl();
   $('#bVoice').setAttribute('aria-pressed', 'false'); const sb = $('.speakbar'); if (sb) sb.remove();
 }
 function showSpeakBar() {
   if ($('.speakbar')) return;
-  const bar = h('div', { class: 'speakbar' },
-    h('button', { onclick: () => { if (synth.paused) { synth.resume(); } else { synth.pause(); } } }, 'Pausar / seguir'),
-    h('button', { onclick: stopSpeak }, 'Detener'));
-  $('#stage').append(bar);
+  $('#stage').append(h('div', { class: 'speakbar' },
+    h('button', { id: 'bPause', onclick: togglePause }, 'Pausar'),
+    h('button', { onclick: stopSpeak }, 'Detener')));
+}
+function testVoice(lang) {
+  if (!synth) { toast('Este navegador no tiene lectura en voz alta'); return; }
+  stopSpeak();
+  const voice = pickVoice(lang);
+  const u = new SpeechSynthesisUtterance(lang === 'en'
+    ? 'This is how your books will sound. Every afternoon, Marta climbed the stairs of the lighthouse.'
+    : 'Así sonarán tus libros. Cada tarde, Marta subía los escalones del faro con un cuaderno bajo el brazo.');
+  u.lang = voice ? voice.lang : lang; if (voice) u.voice = voice; u.rate = prefs.rate;
+  keep.add(u); u.onend = u.onerror = () => keep.delete(u);
+  setTimeout(() => synth.speak(u), 90);
 }
 $('#bVoice').onclick = () => { speaking ? stopSpeak() : startSpeak(); };
 if (synth) synth.onvoiceschanged = () => {};
 
+/* =====================  copia de seguridad  ===================== */
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const num = (x, min, max, def) => (Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : def);
+function cleanEntry(x) {          // el archivo viene de fuera: solo se aceptan campos conocidos y acotados
+  if (!isObj(x) || typeof x.hash !== 'string' || !x.hash || x.hash.length > 100 || x.hash === '__proto__') return null;
+  const pos = isObj(x.pos) ? x.pos : {};
+  return { hash: x.hash, title: String(x.title || '').slice(0, 300), pos: { si: Math.floor(num(pos.si, 0, 100000, 0)), frac: num(pos.frac, 0, 1, 0) },
+    progress: num(x.progress, 0, 1, 0), finished: x.finished === true, lastRead: num(x.lastRead, 0, 1e14, 0) };
+}
+function cleanPrefs(p) {
+  const out = { ...prefs };
+  if (!isObj(p)) return out;
+  if (Object.prototype.hasOwnProperty.call(THEMES, p.theme)) out.theme = p.theme;
+  if (Object.prototype.hasOwnProperty.call(FONTS, p.font)) out.font = p.font;
+  out.size = num(p.size, 80, 240, out.size); out.rate = num(p.rate, 0.6, 1.8, out.rate);
+  if (typeof p.justify === 'boolean') out.justify = p.justify;
+  if (typeof p.showBar === 'boolean') out.showBar = p.showBar;
+  return out;
+}
+const hasProgress = (e) => e.lastRead > 0 || e.finished || e.progress > 0;
+function applyEntry(book, e) {    // nunca se pisa una lectura más reciente que la de la copia
+  if (book.lastRead > e.lastRead) return false;
+  book.pos = { ...e.pos, si: Math.min(e.pos.si, book.spine.length - 1) };
+  book.progress = e.progress; book.finished = e.finished; book.lastRead = e.lastRead;
+  return true;
+}
+const getPending = async () => ((await DB.get('kv', 'pending')) || { v: {} }).v;
+const setPending = (v) => DB.put('kv', { k: 'pending', v });
+async function buildBackup() {
+  const books = await DB.all('books');
+  const entries = new Map(Object.entries(await getPending()));
+  for (const b of books) entries.set(b.hash, { hash: b.hash, title: b.title, pos: b.pos, progress: b.progress, finished: b.finished, lastRead: b.lastRead });
+  return { app: 'drox-copia', v: 1, fecha: new Date().toISOString(), prefs: { ...prefs, voices: undefined }, books: [...entries.values()].filter(hasProgress) };
+}
+async function exportBackup() {
+  const data = await buildBackup();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const a = h('a', { href: url, download: `drox-copia-${data.fecha.slice(0, 10)}.json` });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(`Copia descargada (${data.books.length} libros con progreso).\nGuárdala en Drive o pásala a otro teléfono.`, 6000);
+}
+async function restoreBackup(file) {
+  try {
+    if (file.size > 3 * 1024 * 1024) throw new Error('el archivo es demasiado grande');
+    let data; try { data = JSON.parse(await file.text()); } catch { throw new Error('no es una copia de Drox'); }
+    if (!isObj(data) || data.app !== 'drox-copia' || !Array.isArray(data.books)) throw new Error('no es una copia de Drox');
+    if (data.v !== 1) throw new Error('la copia es de otra versión de Drox');
+    const books = await DB.all('books'); const pending = await getPending();
+    let applied = 0, newer = 0, waiting = 0;
+    for (const raw of data.books.slice(0, 5000)) {
+      const e = cleanEntry(raw); if (!e) continue;
+      const book = books.find((b) => b.hash === e.hash);
+      if (!book) { pending[e.hash] = e; waiting++; }
+      else if (applyEntry(book, e)) { await DB.put('books', book); applied++; } else newer++;
+    }
+    await setPending(pending);
+    prefs = cleanPrefs(data.prefs); await savePrefs();
+    await renderLibrary();
+    const lines = [`Copia restaurada. Libros actualizados: ${applied}`];
+    if (newer) lines.push(`Sin cambios (aquí vas más adelante): ${newer}`);
+    if (waiting) lines.push(`En espera: ${waiting}. Importa esos EPUB y recuperarán su progreso.`);
+    toast(lines.join('\n'), 8000);
+  } catch (e) { toast('No se pudo restaurar: ' + (e && e.message ? e.message : e), 6000); }
+}
+
 /* =====================  arranque  ===================== */
 $('#add').onclick = () => $('#file').click();
+$('#bExport').onclick = () => exportBackup().catch((e) => toast('No se pudo guardar la copia: ' + e.message));
+$('#bImportCopy').onclick = () => $('#copyFile').click();
+$('#copyFile').onchange = async (e) => { const f = e.target.files[0]; if (f) await restoreBackup(f); e.target.value = ''; };
 $('#file').onchange = async (e) => { const fs = e.target.files; await importFiles(fs); e.target.value = ''; };
 $('#q').addEventListener('input', () => renderLibrary());
 (async function init() {
@@ -675,8 +837,13 @@ $('#q').addEventListener('input', () => renderLibrary());
     await DB.open();
     const kv = await DB.get('kv', 'prefs'); if (kv && kv.v) prefs = { ...DEFAULT_PREFS, ...kv.v, voices: { ...(kv.v.voices || {}) } };
     await renderLibrary();
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-    window.Drox = { importFiles, openBook, R, DB, prefs: () => prefs };   // para pruebas
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+        // si la app queda abierta en segundo plano, al volver se vuelve a mirar si hay versión nueva
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+      }).catch(() => {});
+    }
+    window.Drox = { importFiles, openBook, R, DB, buildBackup, restoreBackup, prefs: () => prefs, speech: () => S, version: '1.1' };   // para pruebas
   } catch (e) { document.body.prepend(h('div', { class: 'empty' }, h('b', {}, 'No se pudo abrir el almacenamiento'), String(e && e.message || e))); }
 })();
 </script>
