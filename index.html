@@ -175,7 +175,7 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border)
     <div class="box about">
       <h2>Acerca de Drox</h2>
       <p>Tus libros y tu progreso se guardan solo en este teléfono. No se suben a ningún sitio.<br>Solo abre libros EPUB sin protección (DRM).</p>
-      <p><a href="LICENCIAS.txt" target="_blank" rel="noopener">Licencias</a> · Drox móvil, versión 1.3</p>
+      <p><a href="LICENCIAS.txt" target="_blank" rel="noopener">Licencias</a> · Drox móvil, versión 1.4</p>
     </div>
   </div>
   <input id="file" type="file" accept=".epub,application/epub+zip" multiple hidden>
@@ -934,6 +934,14 @@ async function exportBackup() {
     try { const f = new File([blob], name, { type: 'application/json' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Copia de Drox' }); toast(`Copia lista (${data.books.length} libros con progreso).`, 5000); return; } }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
+  const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
+  if (CAP && CAP.Filesystem && CAP.Share) {   // app Android (APK): el WebView no descarga archivos, se comparte desde la hoja del sistema
+    try {
+      const w = await CAP.Filesystem.writeFile({ path: name, data: JSON.stringify(data, null, 1), directory: 'CACHE', encoding: 'utf8' });
+      await CAP.Share.share({ title: 'Copia de Drox', url: w.uri, dialogTitle: 'Guardar la copia de Drox' });
+      toast(`Copia lista (${data.books.length} libros con progreso).`, 5000); return;
+    } catch (e) { if (e && /cancel/i.test(String(e.message || e))) return; toast('No se pudo compartir la copia: ' + String(e && e.message || e), 6000); return; }
+  }
   const url = URL.createObjectURL(blob);
   const a = h('a', { href: url, download: name });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -985,7 +993,7 @@ for (const b of document.querySelectorAll('.nav button')) b.onclick = () => { st
       }).catch(() => {});
     }
     if (IOS && !STANDALONE && !localStorage.getItem('drox-iostip')) { $('#iosTip').hidden = false; $('#iosTipX').onclick = () => { localStorage.setItem('drox-iostip', '1'); $('#iosTip').hidden = true; }; }
-    window.Drox = { showTab, renderLibrary, importFiles, openBook, R, DB, buildBackup, restoreBackup, prefs: () => prefs, speech: () => S, version: '1.3' };   // para pruebas
+    window.Drox = { showTab, renderLibrary, importFiles, openBook, R, DB, buildBackup, restoreBackup, prefs: () => prefs, speech: () => S, version: '1.4' };   // para pruebas
   } catch (e) { document.body.prepend(h('div', { class: 'empty' }, h('b', {}, 'No se pudo abrir el almacenamiento'), String(e && e.message || e))); }
 })();
 </script>
