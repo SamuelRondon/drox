@@ -168,14 +168,17 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border)
     </div>
     <div class="box">
       <h2>Copia de seguridad</h2>
-      <p class="about">Guarda en un archivo tu progreso, los libros terminados y tus ajustes. Los libros no van dentro: conserva tus EPUB.</p>
-      <div class="seg"><button id="bExport">Guardar copia</button><button id="bImportCopy">Restaurar copia</button></div>
-      <input id="copyFile" type="file" accept=".json,application/json" hidden>
+      <p class="about">Guarda tu progreso, los libros terminados y tus ajustes en un archivo. Los libros no van dentro: conserva tus EPUB.</p>
+      <p class="about" id="bkState"></p>
+      <div class="seg" id="bkSendRow"><button id="bSend">Guardar en Drive o correo</button></div>
+      <div class="seg"><button id="bExport">Descargar archivo</button><button id="bImportCopy">Restaurar copia</button></div>
+      <input id="copyFile" type="file" hidden>
+      <p class="about">Para recuperarlo: <b>Restaurar copia</b>, elige el archivo <b>drox-copia…</b> (en Drive, en Descargas o el adjunto de tu correo) e importa tus libros. El avance vuelve solo.</p>
     </div>
     <div class="box about">
       <h2>Acerca de Drox</h2>
       <p>Tus libros y tu progreso se guardan solo en este teléfono. No se suben a ningún sitio.<br>Solo abre libros EPUB sin protección (DRM).</p>
-      <p><a href="LICENCIAS.txt" target="_blank" rel="noopener">Licencias</a> · Drox móvil, versión 1.4</p>
+      <p><a href="LICENCIAS.txt" target="_blank" rel="noopener">Licencias</a> · Drox móvil, versión 1.5</p>
     </div>
   </div>
   <input id="file" type="file" accept=".epub,application/epub+zip" multiple hidden>
@@ -385,6 +388,7 @@ function resumeRow(b) {
 function homeNodes(books) {
   if (!books.length) return [emptyLibrary()];
   const out = [];
+  const nudge = backupNudge(books); if (nudge) out.push(nudge);
   const reading = books.filter(FILTERS.reading[1]).sort((a, b) => b.lastRead - a.lastRead).slice(0, 4);
   out.push(h('h2', {}, 'Seguir leyendo'));
   out.push(reading.length ? h('div', { class: 'stack' }, reading.map(resumeRow)) : h('p', { class: 'about' }, 'No tienes ningún libro a medias. Elige uno para empezar.'));
@@ -926,26 +930,60 @@ async function buildBackup() {
   for (const b of books) entries.set(b.hash, { hash: b.hash, title: b.title, pos: b.pos, progress: b.progress, finished: b.finished, lastRead: b.lastRead });
   return { app: 'drox-copia', v: 1, fecha: new Date().toISOString(), prefs: { ...prefs, voices: undefined }, books: [...entries.values()].filter(hasProgress) };
 }
+const nativeCap = () => (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null);
+// iPhone acepta compartir .json; Chrome en Android solo comparte texto, así que la copia va como .txt (mismo contenido)
+function backupFile(data) {
+  const base = `drox-copia-${data.fecha.slice(0, 10)}`;
+  const text = JSON.stringify(data, null, 1);
+  return IOS ? new File([text], base + '.json', { type: 'application/json' }) : new File([text], base + '.txt', { type: 'text/plain' });
+}
+function canSend() {
+  const C = nativeCap(); if (C) return !!(C.Filesystem && C.Share);
+  try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [backupFile({ fecha: '2000-01-01' })] })); } catch { return false; }
+}
+const canDownload = () => !nativeCap() && !IOS;
+let backupMeta = { last: 0, snooze: 0 };
+const DAY = 86400000;
+async function saveBackupMeta(patch) { backupMeta = { ...backupMeta, ...patch }; await DB.put('kv', { k: 'backup', v: backupMeta }); paintBackup(); }
+function paintBackup() {
+  const d = backupMeta.last ? Math.floor((Date.now() - backupMeta.last) / DAY) : -1;
+  $('#bkState').textContent = d < 0 ? 'Todavía no has hecho ninguna copia.' : `Última copia: ${d === 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días'}.`;
+  $('#bkSendRow').hidden = !canSend(); $('#bExport').hidden = !canDownload();
+}
+async function backupDone(data) {
+  await saveBackupMeta({ last: Date.now() });
+  toast(`Copia lista (${data.books.length} libros con progreso).`, 5000);
+  renderLibrary();
+}
+async function sendBackup() {
+  const data = await buildBackup(); const C = nativeCap();
+  try {
+    if (C) {   // app Android (APK): se escribe en la memoria temporal y se abre la hoja «Compartir» (Drive, Gmail, Telegram…)
+      const w = await C.Filesystem.writeFile({ path: `drox-copia-${data.fecha.slice(0, 10)}.json`, data: JSON.stringify(data, null, 1), directory: 'CACHE', encoding: 'utf8' });
+      await C.Share.share({ title: 'Copia de Drox', url: w.uri, dialogTitle: 'Guardar la copia de Drox' });
+    } else await navigator.share({ files: [backupFile(data)], title: 'Copia de Drox' });
+  } catch (e) {
+    if (e && (e.name === 'AbortError' || /cancel/i.test(String(e.message || e)))) return;
+    toast('No se pudo compartir la copia: ' + String((e && e.message) || e), 6000); return;
+  }
+  await backupDone(data);
+}
 async function exportBackup() {
   const data = await buildBackup();
-  const name = `drox-copia-${data.fecha.slice(0, 10)}.json`;
-  const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
-  if (IOS && navigator.canShare && navigator.share) {   // en iPhone el archivo se guarda desde la hoja «Compartir» (Archivos, AirDrop, correo…)
-    try { const f = new File([blob], name, { type: 'application/json' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Copia de Drox' }); toast(`Copia lista (${data.books.length} libros con progreso).`, 5000); return; } }
-    catch (e) { if (e && e.name === 'AbortError') return; }
-  }
-  const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
-  if (CAP && CAP.Filesystem && CAP.Share) {   // app Android (APK): el WebView no descarga archivos, se comparte desde la hoja del sistema
-    try {
-      const w = await CAP.Filesystem.writeFile({ path: name, data: JSON.stringify(data, null, 1), directory: 'CACHE', encoding: 'utf8' });
-      await CAP.Share.share({ title: 'Copia de Drox', url: w.uri, dialogTitle: 'Guardar la copia de Drox' });
-      toast(`Copia lista (${data.books.length} libros con progreso).`, 5000); return;
-    } catch (e) { if (e && /cancel/i.test(String(e.message || e))) return; toast('No se pudo compartir la copia: ' + String(e && e.message || e), 6000); return; }
-  }
-  const url = URL.createObjectURL(blob);
-  const a = h('a', { href: url, download: name });
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const a = h('a', { href: url, download: `drox-copia-${data.fecha.slice(0, 10)}.json` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-  toast(`Copia descargada (${data.books.length} libros con progreso).\nGuárdala en Drive o pásala a otro teléfono.`, 6000);
+  await backupDone(data);
+}
+const saveBackupNow = () => (canSend() ? sendBackup() : exportBackup()).catch((e) => toast('No se pudo guardar la copia: ' + e.message));
+// aviso en Inicio: hay progreso y la última copia tiene más de una semana (o no hay ninguna)
+function backupNudge(books) {
+  if (!books.some(hasProgress) || Date.now() < backupMeta.snooze || Date.now() - backupMeta.last < 7 * DAY) return null;
+  return h('div', { class: 'iostip', id: 'bkNudge' },
+    h('b', {}, 'Protege tu progreso'),
+    backupMeta.last ? 'Tu última copia tiene más de una semana.' : 'Guarda una copia en Drive o en tu correo, por si cambias de teléfono o borras la app.',
+    h('div', {}, h('button', { type: 'button', onclick: saveBackupNow }, 'Hacer copia ahora'), ' \u00a0 ',
+      h('button', { type: 'button', onclick: async () => { await saveBackupMeta({ snooze: Date.now() + 3 * DAY }); renderLibrary(); } }, 'Más tarde')));
 }
 async function restoreBackup(file) {
   try {
@@ -975,6 +1013,7 @@ async function restoreBackup(file) {
 /* =====================  arranque  ===================== */
 $('#add').onclick = () => $('#file').click();
 $('#bExport').onclick = () => exportBackup().catch((e) => toast('No se pudo guardar la copia: ' + e.message));
+$('#bSend').onclick = () => sendBackup().catch((e) => toast('No se pudo guardar la copia: ' + e.message));
 $('#bImportCopy').onclick = () => $('#copyFile').click();
 $('#copyFile').onchange = async (e) => { const f = e.target.files[0]; if (f) await restoreBackup(f); e.target.value = ''; };
 $('#file').onchange = async (e) => { const fs = e.target.files; await importFiles(fs); e.target.value = ''; };
@@ -984,7 +1023,8 @@ for (const b of document.querySelectorAll('.nav button')) b.onclick = () => { st
   try {
     await DB.open();
     const kv = await DB.get('kv', 'prefs'); if (kv && kv.v) prefs = { ...DEFAULT_PREFS, ...kv.v, voices: { ...(kv.v.voices || {}) } };
-    applyAppTheme(); renderChips();
+    const bk = await DB.get('kv', 'backup'); if (bk && bk.v) backupMeta = { ...backupMeta, ...bk.v };
+    applyAppTheme(); renderChips(); paintBackup();
     await renderLibrary();
     if ('serviceWorker' in navigator && window.isSecureContext) {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
@@ -993,7 +1033,7 @@ for (const b of document.querySelectorAll('.nav button')) b.onclick = () => { st
       }).catch(() => {});
     }
     if (IOS && !STANDALONE && !localStorage.getItem('drox-iostip')) { $('#iosTip').hidden = false; $('#iosTipX').onclick = () => { localStorage.setItem('drox-iostip', '1'); $('#iosTip').hidden = true; }; }
-    window.Drox = { showTab, renderLibrary, importFiles, openBook, R, DB, buildBackup, restoreBackup, prefs: () => prefs, speech: () => S, version: '1.4' };   // para pruebas
+    window.Drox = { showTab, renderLibrary, importFiles, openBook, R, DB, buildBackup, restoreBackup, sendBackup, paintBackup, prefs: () => prefs, speech: () => S, version: '1.5' };   // para pruebas
   } catch (e) { document.body.prepend(h('div', { class: 'empty' }, h('b', {}, 'No se pudo abrir el almacenamiento'), String(e && e.message || e))); }
 })();
 </script>
